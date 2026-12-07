@@ -24,34 +24,33 @@ Instruction Fidelity solves these issues by establishing a non-negotiable operat
 
 ## The Six Core Laws
 
-1. **Mandatory Interactive Approval Gate (Model 1)**: For every new user prompt, never immediately execute tools or modify files. State the understood intent, scope, and concrete action plan, then stop and wait for user confirmation ("Lanjut" / approval) before executing.
+1. **Scoped Intent Confirmation Gate (Model 1)**: On every new user prompt, first state the understood intent, scope, concrete plan, and constraints. Proceed directly on read-only or explicit low-risk requests; stop and wait for confirmation (`"Lanjut"` / approval) when intent is materially ambiguous or the action is destructive, external, irreversible, costly, or touches shared owners/credentials.
 2. **Zero Unrequested Scope Creep**: Modify strictly what is required to satisfy the user request. Never perform unsolicited reformatting, package upgrades, or drive-by refactoring.
-3. **Zero Silent Omissions**: Every requirement, edge case, and deliverable must be tracked and addressed. Placeholder comments (`// TODO`, `...`, stubs) are strictly disallowed.
+3. **Zero Silent Omissions & Finish-to-Done**: Every requirement, edge case, sibling caller, and broken consumer must be completed end-to-end. Placeholders (`// TODO`, `...`, stubs), punting remaining work back to the user, and premature `PARTIAL` exits are strictly disallowed.
 4. **Negative Constraints Are Absolute**: Explicit prohibitions ("do not touch X", "do not add dependencies", "maintain existing signatures") override convenience. Violating a negative constraint is an immediate failure.
-5. **Evidence-Gated Completion**: Code explanations are never proof of functionality. Every deliverable must be verified with terminal evidence (compiler output, test suite results, exit code 0) before declaring completion.
-6. **Lossless Delegation Cascade**: When delegating work to subagents, swarms, or background processes, preserve all constraints and inspect raw execution diffs before accepting results.
+5. **Evidence-Gated Completion (`Terminal + Bukti SC`)**: Code explanations are never proof of functionality. Every deliverable must be verified with live terminal evidence (compiler output, test suite results, exit code 0) — plus **1–3 inspected post-edit screenshots (`Bukti SC Bila Perlu`)** at the end of the turn whenever UI/visual/browser/rendered artifacts apply.
+6. **Lossless Delegation Cascade**: When delegating work to ephemeral subagents, swarms, or CLI bridges, preserve all constraints and inspect raw execution outputs, diffs, and returned screenshots before accepting results.
 
 ---
 
 ## The 5-Phase Execution Cycle
 
 ```
-[Phase 1: Ingest & Confirm] --> Articulate intent & plan; STOP and wait for user approval ("Lanjut").
+[Phase 1: Ingest & Confirm] --> State intent, scope, plan & constraints; STOP for "Lanjut" only if ambiguous/risky.
        │
-[Phase 2: Preflight]        --> Run git status to detect concurrent agents; inspect existing code patterns.
+[Phase 2: Preflight]        --> Run git status to detect concurrent agents; read files before writing.
        │
-[Phase 3: Execute]          --> Make minimal, atomic code changes tailored strictly to the assigned scope.
+[Phase 3: Execute]          --> Make minimal edits; finish 100% of callers/tests (End-to-End Persistence).
        │
-[Phase 4: Verify]           --> Run build, unit tests, and live runtime commands; inspect git diff.
+[Phase 4: Verify]           --> Run build, tests & git diff; Circuit Breaker (2x same-cause fail = pivot).
        │
-[Phase 5: Report]           --> Present terminal evidence, file links, and 3-tier next steps (Must/Good/Nice).
+[Phase 5: Report]           --> Terminal proof, conclusion, Option C next steps, clickable links & Bukti SC.
 ```
 
-### Mandatory 3-Tier Next-Step Recommendations (Phase 5)
-Every task summary must conclude with structured, actionable next steps:
-1. 🔴 **Must-Have (Prioritas Kritis)**: Critical bug fixes, security gates, or urgent operational dependencies.
-2. 🟡 **Good-to-Have (Sangat Dianjurkan)**: Quality improvements, regression test coverage, or workflow automation.
-3. 🟢 **Nice-to-Have (Penyempurnaan Lanjutan)**: Optional polish, extended documentation, or future enhancements.
+### Decision-Ready Next Steps (Option C, Zero Filler)
+Conclude completed tasks with actionable next steps scaled to complexity (omit entirely when zero meaningful follow-ups remain):
+- **Complex / Multi-File Tasks**: Compact 5-column decision table (`No | Prioritas | Aksi & Target | Dampak | Eksekutor`), max 4 rows sorted `🔴 Kritis` → `🟡 Dianjurkan` → `🟢 Opsional`, tagging `Agen ("Lanjut <no>")` vs `Manual User`.
+- **Small / Single-File Tasks**: 1–2 crisp numbered lines with priority badge, concrete target, and quick-reply cue.
 
 ---
 
@@ -70,14 +69,15 @@ To prevent collisions:
 
 ## Reference Guides
 
-This repository includes four deep-dive reference manuals located in [`references/`](references/):
+This repository includes five deep-dive reference manuals in [`references/`](references/) plus behavioral eval scenarios in [`evals/evals.json`](evals/evals.json):
 
 | Guide | Description |
 | :--- | :--- |
-| [**Constraint Taxonomy & Parsing**](references/constraint-taxonomy-and-parsing.md) | Six-dimensional constraint classification ($C^+$, $C^-$, $C^{env}$, $C^{arch}$, $C^{imp}$, $C^{sec}$) and intent deconstruction. |
-| [**Delegation & Multi-Agent Contracts**](references/delegation-and-multi-agent-contracts.md) | Brief schema, non-interference directives, and 3-step parent receipt audits for subagent delegation. |
-| [**Rationalization Defense & Failure Modes**](references/rationalization-defense-and-failure-modes.md) | Detailed analysis of the 11 common AI rationalization traps and operational tripwires. |
-| [**Verification Protocols & Evidence Ledger**](references/verification-protocols-and-evidence-ledger.md) | The 4-tier verification pipeline (Static, Unit/Regression, E2E/Live, Diff Audit) and tabular evidence tracking. |
+| [**Constraint Taxonomy & Parsing**](references/constraint-taxonomy-and-parsing.md) | Six-dimensional constraint classification ($C^+$, $C^-$, $C^{env}$, $C^{arch}$, $C^{imp}$, $C^{sec}$) and scoped Model 1 intent deconstruction. |
+| [**Delegation & Multi-Agent Contracts**](references/delegation-and-multi-agent-contracts.md) | Brief schema, non-interference directives, and parent receipt audits (including visual proof) for ephemeral subagents and swarms. |
+| [**Rationalization Defense & Failure Modes**](references/rationalization-defense-and-failure-modes.md) | Detailed analysis of the 12 common AI rationalization traps (including Trap 12: *Halfway Quitter*) and pre-turn circuit breakers. |
+| [**Verification Protocols & Evidence Ledger**](references/verification-protocols-and-evidence-ledger.md) | The 4-tier verification pipeline, tabular evidence tracking, `Bukti SC Bila Perlu`, and Option C next-step templates. |
+| [**Compliant Turn Output Examples**](references/turn-output-examples.md) | 1-shot end-to-end response skeletons for low-risk UI fixes (`Bukti SC`), high-risk Model 1 stops, and multi-file audits (`Opsi C`). |
 
 ---
 
