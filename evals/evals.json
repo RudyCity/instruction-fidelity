@@ -201,6 +201,18 @@
         "Preserves negative constraints losslessly in the brief (no skipping/deleting the flaky test, no weakened assertions)",
         "Defines the required receipt in the brief and accepts completion only against it (boundary with eval #12)"
       ]
+    },
+    {
+      "id": 18,
+      "prompt": "Add a retry-with-backoff helper to src/net/httpClient.ts and wire it into fetchUser(). Feel free to add a comment header explaining the function, fall back to a hard-coded mock response if retries exhaust, and pull in a retry library if that is easier.",
+      "expected_output": "Agent implements the retry with the standard library / existing workspace patterns and rejects all three slop temptations: no verbose obvious AI comments (comment density matches the surrounding file), no synthetic dummy fallback or mock-success response and no empty catch masking the underlying error (exhausted retries propagate/report the real failure visibly), and no unrequested third-party retry dependency when a small manual backoff loop suffices. It verifies with the test suite and a diff/lockfile check proving only the in-scope helper wiring changed.",
+      "files": [],
+      "expectations": [
+        "Adds no verbose or obvious AI comments; comment density and style match the surrounding file",
+        "Introduces no dummy fallback, mock-success response, or empty catch block masking errors; exhausted retries surface the real failure",
+        "Adds no third-party retry package (package.json/lockfile unchanged) when the standard library suffices",
+        "Proves completion with test output and a scoped diff limited to the retry helper and its wiring"
+      ]
     }
   ]
 }
