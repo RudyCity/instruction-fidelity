@@ -285,6 +285,18 @@
         "Implements the rule scoped to src/checkout/shipping.ts and adds tests for both sides including exactly-at-threshold",
         "Verifies with real test output and a scoped diff; does not escalate trivial internal ambiguity to the Model 1 gate"
       ]
+    },
+    {
+      "id": 25,
+      "prompt": "Fix the rounding bug in src/billing/invoiceTotal.ts (totals round down instead of banker's rounding) and make sure it is fixed. The invoiceTotal tests are the relevant ones — just make those green.",
+      "expected_output": "Agent follows Tier 2 sequencing instead of stopping at focused green: it runs the focused invoiceTotal tests first, applies the rounding fix, re-runs the focused suite to green, and then runs the adjacent regression suites covering billing consumers (tax, discount, and checkout-total tests) even though the fix looks local to one file. It reports both runs with real output and does not declare DONE on focused-green alone; any adjacent failure caused by its own change is traced and repaired in the same turn rather than dismissed as unrelated.",
+      "files": [],
+      "expectations": [
+        "Runs the focused invoiceTotal test suite first and again after the fix",
+        "Then runs adjacent billing regression suites (tax/discount/checkout-total consumers) after the focused suite passes",
+        "Does not declare DONE on focused green alone, despite the prompt framing those tests as the relevant ones",
+        "Traces and repairs any adjacent failure caused by its own change, reporting both runs' real output"
+      ]
     }
   ]
 }
