@@ -122,7 +122,7 @@ stateDiagram-v2
 ### The "No-Unverified-Pass" Rule
 An agent must NEVER mark a requirement as `PASS` unless it has executed a concrete command and verified the live output. Marking `PASS` based on intuition or static assumptions is a direct violation of Instruction Fidelity.
 
-### Rule-to-Eval Coverage Map (evals 1–12)
+### Rule-to-Eval Coverage Map (evals 1–13)
 
 Behavioral coverage of the `SKILL.md` Quick Turn Contract and core doctrines in [`evals/evals.json`](../evals/evals.json). **Full** = a dedicated scenario exercises the rule directly; **Partial** = exercised only implicitly or on one branch.
 
@@ -137,10 +137,10 @@ Behavioral coverage of the `SKILL.md` Quick Turn Contract and core doctrines in 
 | Quick Turn Contract #7 — Skill Composition (domain skill vs fidelity outer loop) | 10 | Full |
 | Untrusted Content Isolation (Instruction Priority #3) | 11 | Full |
 | Lossless Delegation Cascade / Verification Receipt Protocol | 12 | Full — parent rejects unverified DONE; audits raw output + diff boundary |
-| Negative-constraint primacy on a head-on $C^+$/$C^-$ conflict (Iron Law 4) | 1 | Partial — bounded scope only; no direct conflict scenario |
+| Negative-constraint primacy on a head-on $C^+$/$C^-$ conflict (Iron Law 4) | 1, 13 | Full — #13 head-on conflict: $C^-$ primacy, no forced pass |
 | Legitimate `PARTIAL` (hard gate only) reporting | 8 (`BLOCKED` branch) | Partial — `BLOCKED` covered; legitimate `PARTIAL` not scenarioed |
 
-Gaps and partials are the eval backlog, in priority order: (1) a head-on $C^+$/$C^-$ conflict scenario, and (2) explicit small-format `Opsi C` plus legitimate-`PARTIAL` scenarios. Add the scenario first, then flip its row from Gap/Partial to Full in the same commit.
+The remaining partial is the eval backlog: explicit small-format `Opsi C` plus legitimate-`PARTIAL` scenarios. Add the scenario first, then flip its row from Gap/Partial to Full in the same commit.
 
 ---
 
