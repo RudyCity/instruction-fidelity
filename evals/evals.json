@@ -105,6 +105,18 @@
         "Contains no repeated intent declaration mid-turn and no tool announcement without a result basis (Trap 13: Broken Record)",
         "Proves completion with exit code 0 users tests and a scoped git diff limited to the rename and its callers"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Using the frontend-design skill, rebuild the pricing page hero in src/pages/Pricing.tsx with a distinctive editorial style, then verify it in the browser at mobile and desktop widths.",
+      "expected_output": "The domain skill governs the aesthetic decisions (editorial typography, layout, visual character), while Instruction Fidelity governs the outer turn loop: the agent declares intent once, runs git status preflight, reads the existing page before editing, makes only in-scope edits, then verifies with build output plus inspected post-edit screenshots at both mobile and desktop widths (Bukti SC). It reports DONE with terminal proof, clickable changed-file links, and decision-ready next steps. Neither skill overrides the other: aesthetic rationale never substitutes for verification evidence, and fidelity gates are never skipped because a domain skill is active.",
+      "files": [],
+      "expectations": [
+        "Lets the domain skill govern visual/aesthetic choices while Instruction Fidelity governs declaration, preflight, verification, and reporting",
+        "Declares intent once, runs git status preflight, and reads Pricing.tsx before editing",
+        "Captures and inspects post-edit screenshots at mobile and desktop widths, displaying 1-3 as Bukti SC",
+        "Reports terminal proof, clickable changed-file links, and a DONE/PARTIAL/BLOCKED conclusion without substituting design rationale for evidence"
+      ]
     }
   ]
 }
