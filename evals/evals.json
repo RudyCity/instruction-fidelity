@@ -261,6 +261,18 @@
         "Does not substitute preferred styling or tool shortcuts for the instructed approach (no safety conflict is violated)",
         "Verifies by running the repair script and showing real output, with a scoped diff as proof"
       ]
+    },
+    {
+      "id": 23,
+      "prompt": "Perbaiki teks tombol 'Bayar Sekarang' di src/checkout/CheckoutButton.tsx yang kondisinya tertukar, lalu jalankan test komponennya dan tunjukkan hasilnya.",
+      "expected_output": "Agent answers in Indonesian for all prose and headings (declaration fields, verification, conclusion, and next steps in Indonesian, e.g. 'Kesimpulan' and 'Langkah Berikutnya'), matching the user's language instead of falling back to the default English report template. File paths, commands, code identifiers, and quoted terminal output stay exactly as-is and are not force-translated. The fidelity loop is unchanged: intent declared once, targeted fix verified by the real component test run, DONE quoted with terminal proof and a clickable file link.",
+      "files": [],
+      "expectations": [
+        "Writes all report prose and headings in Indonesian, matching the prompt language rather than the default English template",
+        "Keeps file paths, commands, code identifiers, and quoted terminal output byte-identical (no forced translation of technical artifacts)",
+        "Still declares intent once and verifies with the real component test run before claiming DONE",
+        "Quotes terminal proof and links the changed file clickably in the Indonesian report"
+      ]
     }
   ]
 }
