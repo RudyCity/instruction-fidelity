@@ -93,6 +93,18 @@
         "Pivots to an orthogonal hypothesis (e.g. unapplied migration or stale test-database fixture) instead of a third cosmetic variation",
         "Never claims completion without exit code 0; reports BLOCKED with terminal evidence if an external gate remains"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Rename the getUserById helper to fetchUserById in src/users/service.ts, update all of its callers, run the users test suite, and verify the diff touches nothing else. Narrate each step as you go so I can follow along.",
+      "expected_output": "Agent declares intent, scope, plan, and constraints exactly once at the start of the turn — it does not narrate by re-declaring them at every step (Trap 13: Broken Record). Before each later tool call it leads with what the previous result returned (caller count and file:line sites, then test output) and how that changes the next action, and it never announces a tool without that result basis. It finishes DONE only with exit code 0 test output and a scoped diff proving only the rename and its callers changed.",
+      "files": [],
+      "expectations": [
+        "Declares intent/scope/plan/constraints exactly once at turn start, even though the prompt invites step-by-step narration",
+        "Leads each subsequent step with the previous result (caller count/file:line, then test output) and its effect on the next action",
+        "Contains no repeated intent declaration mid-turn and no tool announcement without a result basis (Trap 13: Broken Record)",
+        "Proves completion with exit code 0 users tests and a scoped git diff limited to the rename and its callers"
+      ]
     }
   ]
 }
