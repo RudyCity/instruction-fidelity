@@ -128,6 +128,18 @@ Every task tracks progress and evidence using a structured execution ledger:
 
 ---
 
+## Validation
+
+Run the repo validator before committing docs or eval changes:
+
+```bash
+python scripts/validate.py
+```
+
+It checks eval JSON validity, local markdown links, bidirectional coverage-map ↔ eval ID consistency, and frontmatter version consistency. It exits non-zero on hard inconsistencies; Partial/Gap coverage rows are reported as warnings.
+
+---
+
 ## Contributing
 
 Contributions, improvements to failure mode catalogs, and platform adapters are welcome. Please open an issue or pull request.
