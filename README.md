@@ -75,7 +75,7 @@ This repository includes five deep-dive reference manuals in [`references/`](ref
 | :--- | :--- |
 | [**Constraint Taxonomy & Parsing**](references/constraint-taxonomy-and-parsing.md) | Six-dimensional constraint classification ($C^+$, $C^-$, $C^{env}$, $C^{arch}$, $C^{imp}$, $C^{sec}$) and scoped Model 1 intent deconstruction. |
 | [**Delegation & Multi-Agent Contracts**](references/delegation-and-multi-agent-contracts.md) | Brief schema, non-interference directives, and parent receipt audits (including visual proof) for ephemeral subagents and swarms. |
-| [**Rationalization Defense & Failure Modes**](references/rationalization-defense-and-failure-modes.md) | Detailed analysis of the 12 common AI rationalization traps (including Trap 12: *Halfway Quitter*) and pre-turn circuit breakers. |
+| [**Rationalization Defense & Failure Modes**](references/rationalization-defense-and-failure-modes.md) | Detailed analysis of the 13 common AI rationalization traps (including Trap 12: *Halfway Quitter* and Trap 13: *Broken Record*) and pre-turn circuit breakers. |
 | [**Verification Protocols & Evidence Ledger**](references/verification-protocols-and-evidence-ledger.md) | The 4-tier verification pipeline, tabular evidence tracking, `Bukti SC Bila Perlu`, and Option C next-step templates. |
 | [**Compliant Turn Output Examples**](references/turn-output-examples.md) | 1-shot end-to-end response skeletons for low-risk UI fixes (`Bukti SC`), high-risk Model 1 stops, and multi-file audits (`Opsi C`). |
 
