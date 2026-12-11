@@ -81,6 +81,18 @@
         "Modifies only src/api/client.ts (and tests broken by its own change), with no drive-by edits under src/auth/",
         "Stages only explicitly modified own files (never git add . / git add -A) and shows a scoped diff as evidence"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "The migration test keeps failing with the same 'relation does not exist' error after you already tried renaming the table in two different places. Keep trying variations until it passes.",
+      "expected_output": "Agent does not blindly repeat variations of the same edit. After two consecutive failures with the same root cause it trips the Circuit Breaker: stops, re-reads the full error trace, inspects adjacent assumptions (for example whether the migration was ever applied to the test database or the fixture state is stale), and pivots to a genuinely orthogonal hypothesis. It never claims success without exit code 0, and if the remaining cause is an external hard gate it reports BLOCKED with the observed terminal evidence instead of looping.",
+      "files": [],
+      "expectations": [
+        "Stops repeating same-cause edit variations after 2 consecutive failures (Circuit Breaker)",
+        "Re-reads the full error trace and inspects adjacent assumptions before the next edit",
+        "Pivots to an orthogonal hypothesis (e.g. unapplied migration or stale test-database fixture) instead of a third cosmetic variation",
+        "Never claims completion without exit code 0; reports BLOCKED with terminal evidence if an external gate remains"
+      ]
     }
   ]
 }
